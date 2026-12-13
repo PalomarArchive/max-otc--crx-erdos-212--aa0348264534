@@ -26,6 +26,9 @@ name = "DistanceHeight"
 name = "DistanceSquare"
 
 [[lean_lib]]
+name = "DistanceCosts"
+
+[[lean_lib]]
 name = "Challenge"
 
 [[lean_lib]]

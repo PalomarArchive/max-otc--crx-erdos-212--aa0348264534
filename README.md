@@ -4,11 +4,11 @@ Lean-checked proof of the negative answer to Erdős Problem #212 (the negation o
 
 **Statement.** No dense subset of the plane has all pairwise distances rational. `Challenge.lean` states `Erdos212.not_erdos_212 : ¬ ∃ u : Set ℂ, Dense u ∧ u.Pairwise fun c₁ c₂ => dist c₁ c₂ ∈ Set.range Rat.cast`, the negation of formal-conjectures `Erdos212.erdos_212` (commit `599cfdf`, `ErdosProblems/212.lean`, unchanged at `80b5e12`), with the body verbatim.
 
-**Proof** (`Solution.lean`).
+**Proof** (`Solution.lean`, which imports all of Mathlib like `Challenge.lean`).
 1. `Distances.lean`: a similarity with rational scale moves two points to 0 and 1. Every point z then has rational trace and squared norm, and z and z̄ lie in one quadratic field K. The pairs (z, z̄) are Zariski dense (`graph_dense`). Five marked points reduce the negation to `FiveMarks` (`not_erdos_212_of_five_marks`).
 2. `DistanceArithmetic.lean`: the Belyi polynomials R, E of `exists_belyi` (degrees d and d + 1; E vanishes at the marks and their conjugates) reduce it to a height inequality, `FiveCosts` (`not_erdos_212_of_costs`).
 3. `DistanceSquare.lean`: each (z − a)(z̄ − ā) is a squared distance, so E(z)E(z̄)P(z)Q(z̄) is a square in K (`conj_anchors`).
-4. `DistanceLocal.lean`, `DistanceHeight.lean`, `five_costs`: with H = h(z) + h(z̄), the product formula bounds the joint radical of R(z), R(z̄) by (d − 1/2)H + O(1). The joint radical bound with ε = 1/(4d) gives (d − 1/4)H − O(1) off an exceptional polynomial, so H is bounded. Northcott's theorem leaves finitely many points, which contradicts the Zariski density.
+4. `DistanceLocal.lean`, `DistanceHeight.lean`, `DistanceCosts.lean` (`five_costs`): with H = h(z) + h(z̄), the product formula bounds the joint radical of R(z), R(z̄) by (d − 1/2)H + O(1). The joint radical bound with ε = 1/(4d) gives (d − 1/4)H − O(1) off an exceptional polynomial, so H is bounded. Northcott's theorem leaves finitely many points, which contradicts the Zariski density.
 
 **Axioms.** `Erdos212.not_erdos_212` depends on propext, Classical.choice and Quot.sound.
 
