@@ -51,6 +51,11 @@ sources:
     id: "https://www.erdosproblems.com/212"
     relationship: "background"
     note: "Source of the problem."
+  - title: "Planar distances in finitely generated fields"
+    type: "note"
+    id: "https://github.com/peilinliu66-dev/number-theory-notes/blob/9a5d202c80bca172d41f5913a1bfb2f5827eee87/JSP-000196.md"
+    relationship: "independently-proves"
+    note: "GitHub user peilinliu66-dev, number-theory-notes commit 9a5d202 (12 December 2026): a written proof of the negative answer to Erdős Problem 212, from OpenAI's Vojta theorem, public before this Lean proof. Not used here."
 related_formalizations:
   - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
     relationship: "builds-on"
